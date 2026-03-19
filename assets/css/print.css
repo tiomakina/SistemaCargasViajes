@@ -1,0 +1,18 @@
+/* ── Estilos de impresión para Hoja de Viaje ─────────────────── */
+@media print {
+    body { background: white !important; font-size: 11pt; }
+    .navbar, .footer, .btn, .no-print, .filter-bar { display: none !important; }
+    .card { border: 1px solid #999 !important; box-shadow: none !important; page-break-inside: avoid; }
+    .content-wrapper { padding: 0 !important; }
+    h1, h2, h3, h4, h5 { font-size: 13pt; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 4px 8px; }
+    .badge { border: 1px solid #333; color: #000 !important; background: transparent !important; }
+    .timeline::before { display: none; }
+    .timeline-item::before { display: none; }
+    .print-header { display: block !important; }
+    @page { margin: 1.5cm 1.5cm; }
+}
+
+/* Header solo visible en impresión */
+.print-header { display: none; }

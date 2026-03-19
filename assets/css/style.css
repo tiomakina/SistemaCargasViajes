@@ -1,0 +1,48 @@
+/* Sistema de Programación de Cargas - TRANSPORTES LASAMA LTDA. */
+
+/* ── Layout ─────────────────────────────────────────────────── */
+body { background-color: #f5f6fa; }
+.content-wrapper { padding: 1.5rem; }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card { border: none; box-shadow: 0 1px 6px rgba(0,0,0,.08); border-radius: 10px; }
+.card-header { border-radius: 10px 10px 0 0 !important; font-weight: 600; }
+
+/* ── KPI Cards ──────────────────────────────────────────────── */
+.kpi-card { border-left: 4px solid; border-radius: 8px; }
+.kpi-card .kpi-number { font-size: 2rem; font-weight: 700; line-height: 1; }
+.kpi-card .kpi-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.kpi-card.kpi-primary   { border-color: #0d6efd; }
+.kpi-card.kpi-success   { border-color: #198754; }
+.kpi-card.kpi-warning   { border-color: #ffc107; }
+.kpi-card.kpi-danger    { border-color: #dc3545; }
+.kpi-card.kpi-info      { border-color: #0dcaf0; }
+
+/* ── Timeline de paradas ────────────────────────────────────── */
+.timeline { position: relative; padding-left: 2.2rem; }
+.timeline::before { content:''; position:absolute; left:.75rem; top:0; bottom:0; width:2px; background:#dee2e6; }
+.timeline-item { position: relative; margin-bottom: 1.25rem; }
+.timeline-item::before {
+    content:''; position:absolute; left:-1.7rem; top:.35rem;
+    width:12px; height:12px; border-radius:50%; background:#0d6efd; border:2px solid #fff;
+    box-shadow: 0 0 0 2px #0d6efd;
+}
+.timeline-item.destino::before { background:#198754; box-shadow: 0 0 0 2px #198754; }
+.timeline-item.completado::before { background:#6c757d; box-shadow: 0 0 0 2px #6c757d; }
+
+/* ── Tabla con filtros ──────────────────────────────────────── */
+.filter-bar { background: #fff; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.table-hover tbody tr:hover { background-color: #f0f4ff; }
+
+/* ── Status badge override ──────────────────────────────────── */
+.badge { font-size: .72rem; }
+
+/* ── Tarjeta de emergencia warning ──────────────────────────── */
+.tarjeta-pendiente { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: .5rem .75rem; }
+.tarjeta-ok        { background: #d1e7dd; border: 1px solid #198754; border-radius: 6px; padding: .5rem .75rem; }
+
+/* ── Navbar brand ────────────────────────────────────────────── */
+.navbar-brand { font-size: 1.1rem; }
+
+/* ── Select2 Bootstrap override (si se usa) ─────────────────── */
+.select2-container .select2-selection--single { height: calc(2.25rem + 2px) !important; }
