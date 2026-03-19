@@ -67,15 +67,17 @@ pageHead('Subir Programación', false); mostrarMenu();
 
 <?php if (!$preview): ?>
 <!-- Formulario de subida -->
-<div class="card" style="max-width:600px">
+<div class="card" style="max-width:640px">
 <div class="card-header bg-primary text-white"><i class="bi bi-file-earmark-arrow-up"></i> Seleccionar Archivo</div>
 <div class="card-body">
-<form method="post" enctype="multipart/form-data">
-    <div class="mb-3">
-        <label class="form-label fw-semibold">Archivo de Programación</label>
-        <input type="file" class="form-control" name="archivo" accept=".xls,.xlsx,.csv,.txt" required>
-        <div class="form-text">Formatos aceptados: .xls, .xlsx, .csv, .txt — Máximo 10 MB</div>
+<form method="post" enctype="multipart/form-data" id="uploadForm">
+    <div class="upload-zone mb-3" id="uploadZone" onclick="document.getElementById('archivoInput').click()">
+        <div class="upload-icon"><i class="bi bi-cloud-upload"></i></div>
+        <div class="fw-semibold mb-1">Arrastra tu archivo aquí o haz clic para seleccionar</div>
+        <div class="text-muted small">Formatos aceptados: .xls, .xlsx, .csv, .txt — Máximo 10 MB</div>
+        <div id="uploadFileName" class="mt-2 small text-primary fw-semibold" style="display:none"></div>
     </div>
+    <input type="file" class="d-none" name="archivo" id="archivoInput" accept=".xls,.xlsx,.csv,.txt" required>
     <div class="mb-3">
         <label class="form-label">Cliente (opcional — se detecta del archivo)</label>
         <select class="form-select" name="cliente_id">
@@ -89,6 +91,20 @@ pageHead('Subir Programación', false); mostrarMenu();
 </form>
 </div>
 </div>
+<script>
+// Drag & drop
+const zone = document.getElementById('uploadZone');
+const input = document.getElementById('archivoInput');
+const label = document.getElementById('uploadFileName');
+['dragenter','dragover'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('border-primary'); }));
+['dragleave','drop'].forEach(e => zone.addEventListener(e, ev => { zone.classList.remove('border-primary'); }));
+zone.addEventListener('drop', ev => {
+    ev.preventDefault();
+    if (ev.dataTransfer.files.length) { input.files = ev.dataTransfer.files; updateLabel(input.files[0].name); }
+});
+input.addEventListener('change', () => { if (input.files[0]) updateLabel(input.files[0].name); });
+function updateLabel(name) { label.textContent = '📄 ' + name; label.style.display = 'block'; }
+</script>
 
 <?php else: ?>
 <!-- Preview de viajes parseados -->

@@ -45,14 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Acceso - <?= e(APP_NAME) ?></title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-<style>
-body { background: linear-gradient(135deg, #1a3a5c 0%, #2c6ea6 100%); min-height: 100vh; }
-.login-card { border: none; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,.35); }
-.login-header { background: #1a3a5c; border-radius: 12px 12px 0 0; }
-<?php if (IS_TEST): ?>.test-banner { background:#ffc107; color:#000; font-weight:700; text-align:center; padding:6px; font-size:.85rem; } <?php endif; ?>
-</style>
+<link href="<?= APP_URL ?>assets/css/style.css" rel="stylesheet">
+<link href="<?= APP_URL ?>assets/css/stitch.css" rel="stylesheet">
+<?php if (IS_TEST): ?><style>.test-banner { background:#ffc107; color:#000; font-weight:700; text-align:center; padding:6px; font-size:.85rem; }</style><?php endif; ?>
 </head>
-<body class="d-flex align-items-center justify-content-center">
+<body class="login-page d-flex align-items-center justify-content-center">
 <?php if (IS_TEST): ?><div class="position-fixed top-0 w-100 test-banner">⚠ AMBIENTE DE PRUEBA</div><?php endif; ?>
 <div class="container" style="max-width:420px; margin-top:<?= IS_TEST ? '2rem' : '0' ?>">
     <div class="card login-card">
