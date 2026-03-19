@@ -1,0 +1,39 @@
+# ── Dependencias PHP ─────────────────────────────────────────────────────────
+/vendor/
+
+# ── Configuración sensible ────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Archivos subidos por usuarios ─────────────────────────────────────────────
+/uploads/*
+!/uploads/.gitkeep
+
+# ── Backups de base de datos ──────────────────────────────────────────────────
+/backup/dumps/*
+!/backup/dumps/.gitkeep
+
+# ── Logs y caché ──────────────────────────────────────────────────────────────
+*.log
+/logs/
+
+# ── Sistema operativo ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editores / IDEs ───────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Archivos temporales ───────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.orig
+
+# ── Claude Code MCP config (contiene API keys) ───────────────────────────────
+.claude.json
